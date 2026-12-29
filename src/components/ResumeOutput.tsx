@@ -219,7 +219,7 @@ export default function ResumeOutput({
               <iframe
                 ref={iframeRef}
                 srcDoc={resumeHTML}
-                className="w-full"
+                className="paper w-full bg-ground"
                 style={{ height: "800px", border: "none" }}
                 title="Resume Preview"
               />

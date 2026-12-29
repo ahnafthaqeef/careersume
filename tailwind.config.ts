@@ -1,6 +1,10 @@
 import type { Config } from "tailwindcss";
 
+/** A colour token from globals.css, which holds the light and dark values as RGB channels. */
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
+  darkMode: ["selector", '[data-theme="dark"]'],
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,15 +13,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // The Highlight palette. Mirrored in globals.css vars and src/lib/theme.ts.
-        ground: { DEFAULT: "#FFFFFF", 2: "#F6F6F3" },
-        ink: { DEFAULT: "#101010", 2: "#4A4A46", 3: "#6B6B66" },
-        line: { DEFAULT: "#E6E6E1", strong: "#101010" },
-        mark: "#F2E438",
+        // The Highlight palette. Values live in globals.css, mirrored in src/lib/theme.ts.
+        ground: { DEFAULT: token("ground"), 2: token("ground-2") },
+        ink: { DEFAULT: token("ink"), 2: token("ink-2"), 3: token("ink-3") },
+        line: { DEFAULT: token("line"), strong: token("line-strong") },
+        mark: token("mark"),
+        // Text on the marker. The marker is yellow in both themes, so this stays dark.
+        "on-mark": token("on-mark"),
         // Data truth only, never chrome.
-        good: "#1B7F4D",
-        warn: "#B45309",
-        bad: "#B91C1C",
+        good: token("good"),
+        warn: token("warn"),
+        bad: token("bad"),
       },
       fontFamily: {
         display: ["var(--font-display)", "system-ui", "sans-serif"],

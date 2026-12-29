@@ -162,7 +162,7 @@ export default function LandingPage() {
 
                 {i === 2 && (
                   <div className={STILL}>
-                    <div className="mx-auto w-24 rounded-sm border border-line bg-ground p-2">
+                    <div className="paper mx-auto w-24 rounded-sm border border-line bg-ground p-2">
                       <div className="h-1.5 w-10 rounded-full bg-ink-3" />
                       <div className="mt-2 space-y-1">
                         <div className={`${BAR} w-full`} />
