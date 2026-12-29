@@ -82,7 +82,7 @@ const KEYFRAMES = `
 .cs-kw3::before { animation: csSwipe3 8s cubic-bezier(0.2, 0, 0, 1) infinite; }
 /* The rewritten line arrives highlighted, then the ink dries and the mark lifts. */
 @keyframes csSettle {
-  0%, 58% { background-color: var(--mark); }
+  0%, 58% { background-color: rgb(var(--mark)); }
   70%, 100% { background-color: transparent; }
 }
 @keyframes csScore {
@@ -157,7 +157,8 @@ export default function ResumeShowcase() {
         ))}
       </div>
 
-      <div className="relative">
+      {/* `paper`: the sheet stays white in dark mode, like the resume it stands for. */}
+      <div className="paper relative">
         {/* The document is decoration: the sr-only caption above describes it, and its own
             headings would otherwise pollute the page outline. */}
         {/* The 2px rule across the top is the sheet's letterhead: the Swiss grid made visible. */}

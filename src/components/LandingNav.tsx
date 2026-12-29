@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import Wordmark from "@/components/Wordmark";
 
 const GITHUB = "https://github.com/ahnafthaqeef/careersume";
@@ -45,6 +46,7 @@ export default function LandingNav() {
         </nav>
 
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           <Link href="/auth/login" className={GHOST}>
             Sign in
           </Link>
@@ -53,7 +55,8 @@ export default function LandingNav() {
           </Link>
         </div>
 
-        {/* Mobile: a details panel keeps the nav free of client-side JS. */}
+        <ThemeToggle className="ml-auto md:hidden" />
+        {/* Mobile: a details panel, so the menu itself needs no client-side JS. */}
         <details className="relative md:hidden">
           <summary
             className={`cursor-pointer select-none list-none rounded-md border border-line px-3 py-1.5 text-[15px] text-ink [&::-webkit-details-marker]:hidden ${FOCUS}`}

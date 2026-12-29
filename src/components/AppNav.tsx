@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 import Wordmark from "@/components/Wordmark";
 
 /** The signed-in tool set. Every app page shows the same row so the nav never
@@ -43,8 +44,8 @@ export default function AppNav({
 }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ground">
-      <div className={`mx-auto flex ${container} items-center justify-between gap-6 px-4 py-3`}>
-        <div className="flex items-center gap-8">
+      <div className={`mx-auto flex ${container} items-center justify-between gap-3 px-4 py-3 lg:gap-6`}>
+        <div className="flex flex-none items-center gap-8">
           <Link
             href="/"
             className={`font-display text-xl font-bold leading-none tracking-[-0.02em] text-ink ${FOCUS}`}
@@ -65,11 +66,12 @@ export default function AppNav({
           </nav>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2 lg:gap-3 lg:whitespace-nowrap">
           <Link href={ACCOUNT.href} className={`hidden lg:inline-flex ${QUIET}`}>
             {ACCOUNT.label}
           </Link>
           {right}
+          <ThemeToggle className="-mx-2 lg:mx-0" />
         </div>
       </div>
 
